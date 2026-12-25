@@ -712,22 +712,7 @@ footer .footer-bottom p { font-size:.9375rem; line-height:1.5; }
   .proposal .p-tablet { width: 100%; max-width: 560px; justify-self: center; }
 }
 
-/* The iPhone Duo outer screen is wider than a tall phone, so give it room. */
-.proposal .p-hero-image { width: min(100%, 450px); }
-.proposal .p-feature-image { width: min(100%, 400px); }
-.proposal #nutrition .p-feature-image { width: min(100%, 300px); }
 .proposal .p-close .hero-actions .text-link { margin-top: 0; }
-@media (min-width: 1001px) {
-  .proposal .p-recipe { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); }
-}
-@media (min-width: 761px) and (max-width: 1000px) {
-  .proposal .p-hero-image { width: min(100%, 480px); }
-  .proposal .p-recipes { width: min(100%, 640px); }
-}
 @media (max-width: 760px) {
-  .proposal .p-hero-image, .proposal .p-feature-image { width: min(100%, 420px); }
-  .proposal #nutrition .p-feature-image { width: min(80%, 285px); }
-  .proposal .p-recipes { grid-template-columns: minmax(0, 1fr); width: min(100%, 420px); justify-self: center; gap: 1.25rem; }
-  .proposal .recipe-state:nth-child(2) { margin-top: 0; }
   .proposal .p-duo-front { width: min(100%, 420px); }
 }

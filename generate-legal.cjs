@@ -70,7 +70,7 @@ function renderDocument(document, description, file) {
   <meta property="og:image:alt" content="Vantage. Know your next peak.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/beta-favicon.png?v=20261224">
-  <link rel="stylesheet" href="beta-marketing.css?v=20261224-2">
+  <link rel="stylesheet" href="beta-marketing.css?v=20261224-3">
   <noscript><style>@media (max-width: 760px){.site-header{position:static}.menu-toggle{display:none}.nav-container{display:block;padding-block:1rem}.nav-links{display:grid;position:static;padding:0}.marketing-page .hero,.marketing-page .page-hero{padding-top:3rem}}</style></noscript>
 </head>
 <body class="marketing-page legal-page">
@@ -94,7 +94,7 @@ ${header}
     </section>
   </main>
 ${footer}
-  <script src="beta-marketing.js?v=20261224-2"></script>
+  <script src="beta-marketing.js?v=20261224-3"></script>
 </body>
 </html>
 `;
