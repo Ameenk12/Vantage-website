@@ -642,3 +642,92 @@ footer .footer-bottom p { font-size:.9375rem; line-height:1.5; }
 .proposal .watch-face img { border-radius:9px; }
 .proposal .iphone-shell::before, .proposal .iphone-shell::after,
 .proposal .watch-face::before, .proposal .watch-knob { display:none; }
+
+/* December 24 consistency and access pass.
+   One page width, one button size, two heading sizes (landing, inner page). */
+.marketing-page { --container: 1180px; }
+.marketing-page .btn { font-size: 1rem; line-height: 1.4; }
+@media (min-width: 761px) { .marketing-page .nav-links > a:not(.btn) { font-size: 1rem; } }
+.marketing-page .page-hero h1 { font-size: clamp(2.5rem, 5.2vw, 4.75rem); text-wrap: balance; }
+.marketing-page .document-content h2 { font-size: clamp(1.5rem, 2.4vw, 2.125rem); line-height: 1.2; letter-spacing: -.025em; }
+.marketing-page .document-content > h2:first-child { margin-top: 0; }
+.marketing-page .document-content { padding: clamp(20px, 5vw, 4rem); border-radius: 10px; }
+.marketing-page .card { padding: clamp(20px, 5vw, 4rem); border-radius: 10px; }
+.marketing-page .section + .section { padding-top: 0; }
+.marketing-page .capability-grid p { font-size: 1rem; }
+
+/* Long words and addresses wrap instead of widening the page at large text. */
+.marketing-page :is(h1, h2, h3, p, li, dt, dd, a) { overflow-wrap: anywhere; }
+.marketing-page .btn { text-align: center; max-width: 100%; }
+.marketing-page .nav-links > a { overflow-wrap: normal; }
+
+/* The gold ring is 1.5:1 on snow; ink there is above 12:1. */
+.proposal .p-snow a:focus-visible, .proposal .p-snow button:focus-visible { outline-color: var(--alpine-ink); }
+
+/* Legal documents */
+.legal-page .legal-nav { gap: 8px; }
+.legal-page .legal-nav a { display: inline-flex; min-height: 48px; align-items: center; padding: .6rem 1rem; border-radius: 8px; font-size: 1rem; line-height: 1.4; }
+.legal-page .legal-nav a:hover { border-color: var(--ink); color: var(--ink); }
+.legal-page .legal-nav a[aria-current="page"] { border-color: var(--accent); color: var(--ink); }
+.legal-page .document-content h2 { font-size: clamp(1.375rem, 2vw, 1.75rem); }
+.legal-page .document-content ul, .legal-page .document-content ol { padding-left: 1.25rem; }
+@media (max-width: 760px) {
+  .legal-page .legal-nav { display: grid; }
+}
+
+.missing-page { min-height: 60vh; border-bottom: 0; }
+
+/* WHOOP sign-in */
+.connect-page [hidden] { display: none !important; }
+.connect-main { width: min(calc(100% - 32px), 460px); margin-inline: auto; padding-block: clamp(32px, 8vh, 88px); }
+.connect-logo { width: 166px; height: 40px; margin: 0 auto 28px; object-fit: contain; }
+.connect-card { padding: clamp(20px, 6vw, 36px); border: 1px solid var(--line); border-radius: 10px; background: var(--paper-deep); }
+.connect-page h1 { font-size: 2rem; line-height: 1.15; letter-spacing: -.03em; }
+.connect-card > h1 + p { margin-top: 12px; }
+.connect-status { margin-top: 20px; padding-left: 12px; border-left: 2px solid var(--accent); color: var(--ink); }
+#signin { margin-top: 24px; }
+.connect-field { margin-bottom: 16px; }
+.connect-field label { display: block; margin-bottom: 6px; color: var(--ink); font-weight: 600; }
+.connect-field input { width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid #7f999b; border-radius: 8px; background: var(--paper); color: var(--ink); font: inherit; font-size: 1rem; }
+.connect-field input:focus-visible { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 1px; }
+.connect-page button { font-family: inherit; cursor: pointer; }
+.connect-page button:disabled, .connect-page input:disabled { cursor: not-allowed; opacity: .55; }
+#password-form .btn { width: 100%; margin-top: 4px; }
+.connect-or { margin: 20px 0 10px; text-align: center; }
+.connect-providers { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 10px; }
+.connect-providers .btn, .connect-actions .btn { border-color: #7f999b; }
+.connect-actions { display: grid; gap: 8px; margin-top: 16px; }
+.connect-cancel { min-height: 48px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 1rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.connect-cancel:hover { color: var(--ink); }
+.connect-note { margin-top: 20px; font-size: .9375rem; text-align: center; }
+
+.marketing-page .logo, .marketing-page .hero-actions .text-link, .marketing-page .skip-link { display: inline-flex; min-height: 44px; align-items: center; }
+.marketing-page p { text-wrap: pretty; }
+.marketing-page .page-hero > p { text-wrap: balance; }
+
+/* iPad: a closer crop on phones, wide enough to read */
+@media (max-width: 760px) {
+  .proposal .p-other { grid-template-columns: minmax(0, 1fr); }
+  .proposal .p-wrist { width: min(60%, 200px); justify-self: center; padding-top: 0; }
+  .proposal .p-tablet { width: 100%; max-width: 560px; justify-self: center; }
+}
+
+/* The iPhone Duo outer screen is wider than a tall phone, so give it room. */
+.proposal .p-hero-image { width: min(100%, 450px); }
+.proposal .p-feature-image { width: min(100%, 400px); }
+.proposal #nutrition .p-feature-image { width: min(100%, 300px); }
+.proposal .p-close .hero-actions .text-link { margin-top: 0; }
+@media (min-width: 1001px) {
+  .proposal .p-recipe { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .proposal .p-hero-image { width: min(100%, 480px); }
+  .proposal .p-recipes { width: min(100%, 640px); }
+}
+@media (max-width: 760px) {
+  .proposal .p-hero-image, .proposal .p-feature-image { width: min(100%, 420px); }
+  .proposal #nutrition .p-feature-image { width: min(80%, 285px); }
+  .proposal .p-recipes { grid-template-columns: minmax(0, 1fr); width: min(100%, 420px); justify-self: center; gap: 1.25rem; }
+  .proposal .recipe-state:nth-child(2) { margin-top: 0; }
+  .proposal .p-duo-front { width: min(100%, 420px); }
+}

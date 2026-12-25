@@ -22,25 +22,17 @@ const escapeHtml = (value) => String(value)
   .replaceAll('"', '&quot;')
   .replaceAll("'", '&#039;');
 
-const header = (active) => `
+const header = `  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <div class="container nav-container">
-      <a href="index.html" class="logo" aria-label="Vantage home"><img src="assets/vantage-full-logo-dark.png?v=20261018" width="166" height="40" alt="Vantage"></a>
-      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <nav class="nav-links" id="site-navigation" aria-label="Primary navigation">
-        <a href="features.html">Features</a><a href="about.html">Principles</a><a href="contact.html">Support</a>
-        <a href="mailto:support@vantage.support?subject=Vantage%20private%20beta" class="btn btn-primary">Request beta access</a>
-      </nav>
+      <a href="index.html" class="logo" aria-label="Vantage home"><img src="assets/beta-vantage-full-logo-dark.png?v=20261224" width="166" height="40" alt="Vantage"></a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-navigation"><svg class="menu-open-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="menu-close-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <nav class="nav-links" id="site-navigation" aria-label="Primary navigation"><a href="features.html">Features</a><a href="about.html">Principles</a><a href="contact.html">Support</a><a href="mailto:support@vantage.support?subject=Vantage%20private%20beta" class="btn btn-primary">Request beta access</a></nav>
     </div>
   </header>`;
 
-const footer = `
-  <footer>
-    <div class="container footer-grid">
-      <div class="footer-brand"><a href="index.html" class="logo"><img src="assets/vantage-full-logo-dark.png?v=20261018" width="166" height="40" alt="Vantage"></a><p>A local-first training and nutrition record.</p></div>
-      <div class="footer-links"><h2>Product</h2><ul><li><a href="features.html">Features</a></li><li><a href="about.html">Principles</a></li><li><a href="mailto:support@vantage.support?subject=Vantage%20private%20beta">Private beta</a></li></ul></div>
-      <div class="footer-links"><h2>Support &amp; legal</h2><ul><li><a href="contact.html">Support</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="consumer-health-data.html">Consumer Health Data Notice</a></li><li><a href="terms.html">Terms of Service</a></li></ul></div>
-    </div>
+const footer = `  <footer>
+    <div class="container footer-grid"><div class="footer-brand"><a href="index.html" class="logo"><img src="assets/beta-vantage-full-logo-dark.png?v=20261224" width="166" height="40" alt="Vantage"></a><p>A local-first training and nutrition record.</p></div><div class="footer-links"><h2>Product</h2><ul><li><a href="features.html">Features</a></li><li><a href="about.html">Principles</a></li><li><a href="mailto:support@vantage.support?subject=Vantage%20private%20beta">Private beta</a></li></ul></div><div class="footer-links"><h2>Support &amp; legal</h2><ul><li><a href="contact.html">Support</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="consumer-health-data.html">Consumer Health Data Notice</a></li><li><a href="terms.html">Terms of Service</a></li></ul></div></div>
     <div class="container footer-bottom"><p>&copy; 2026 Vantage. All rights reserved.</p><p>Built for iPhone, iPad, and Apple Watch.</p></div>
   </footer>`;
 
@@ -53,7 +45,8 @@ function renderSection(section) {
   return `<section><h2>${escapeHtml(section.heading)}</h2>${paragraphs}${bullets}</section>`;
 }
 
-function renderDocument(document, description) {
+function renderDocument(document, description, file) {
+  const current = (page) => page === file ? ' aria-current="page"' : '';
   const intro = document.introduction.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('\n');
   const sections = document.sections.map(renderSection).join('\n');
   return `<!doctype html>
@@ -61,24 +54,38 @@ function renderDocument(document, description) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#052228">
   <title>${escapeHtml(document.shortTitle)} — Vantage</title>
   <meta name="description" content="${escapeHtml(description)}">
-  <link rel="icon" href="assets/favicon.png?v=20261018">
-  <link rel="stylesheet" href="style.css?v=20260927-1">
+  <link rel="canonical" href="https://vantage.support/${file}">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261224">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Vantage">
+  <meta property="og:title" content="${escapeHtml(document.shortTitle)} — Vantage">
+  <meta property="og:description" content="${escapeHtml(description)}">
+  <meta property="og:url" content="https://vantage.support/${file}">
+  <meta property="og:image" content="https://vantage.support/assets/vantage-share.jpg?v=20261224">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vantage. Know your next peak.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/beta-favicon.png?v=20261224">
+  <link rel="stylesheet" href="beta-marketing.css?v=20261224-2">
+  <noscript><style>@media (max-width: 760px){.site-header{position:static}.menu-toggle{display:none}.nav-container{display:block;padding-block:1rem}.nav-links{display:grid;position:static;padding:0}.marketing-page .hero,.marketing-page .page-hero{padding-top:3rem}}</style></noscript>
 </head>
-<body>
-${header()}
-  <main>
+<body class="marketing-page legal-page">
+${header}
+  <main id="main-content" tabindex="-1">
     <section class="page-hero legal-hero container">
       <p class="eyebrow">Legal</p>
       <h1>${escapeHtml(document.title)}</h1>
       <p>Effective ${escapeHtml(document.effectiveDate)} · Version ${escapeHtml(document.version)}</p>
     </section>
-    <div class="legal-nav container" aria-label="Legal documents">
-      <a href="terms.html">Terms of Service</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="consumer-health-data.html">Consumer Health Data Notice</a>
-    </div>
+    <nav class="legal-nav container" aria-label="Legal documents">
+      <a href="terms.html"${current('terms.html')}>Terms of Service</a>
+      <a href="privacy.html"${current('privacy.html')}>Privacy Policy</a>
+      <a href="consumer-health-data.html"${current('consumer-health-data.html')}>Consumer Health Data Notice</a>
+    </nav>
     <section class="section container legal-section">
       <article class="document-content">
         <div class="legal-introduction">${intro}</div>
@@ -87,7 +94,7 @@ ${header()}
     </section>
   </main>
 ${footer}
-  <script src="script.js?v=20260927-1"></script>
+  <script src="beta-marketing.js?v=20261224-2"></script>
 </body>
 </html>
 `;
@@ -101,7 +108,7 @@ const documents = [
 
 for (const [file, document, description] of documents) {
   const target = path.join(websiteRoot, file);
-  const generated = renderDocument(document, description);
+  const generated = renderDocument(document, description, file);
   if (process.argv.includes('--check')) {
     if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== generated) {
       process.stderr.write(`Stale legal page: ${file}. Run node website/generate-legal.cjs\n`);

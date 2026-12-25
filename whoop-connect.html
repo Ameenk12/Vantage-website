@@ -5,28 +5,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://dopbkfbzwhacnxgmaont.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="theme-color" content="#052228">
   <title>Connect WHOOP · Vantage</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261224">
+  <link rel="icon" href="assets/beta-favicon.png?v=20261224">
+  <link rel="stylesheet" href="beta-marketing.css?v=20261224-2">
   <script src="whoop-config.js" defer></script>
   <script src="whoop-connect.js" defer></script>
 </head>
-<body>
-  <main class="container">
+<body class="marketing-page connect-page">
+  <main class="connect-main">
+    <img class="connect-logo" src="assets/beta-vantage-full-logo-dark.png?v=20261224" width="166" height="40" alt="Vantage">
+    <div class="connect-card">
     <h1>Connect WHOOP</h1>
     <p>Sign in to the same Vantage account you use in the app. Then approve access to WHOOP. Keep this browser tab open until you return to Vantage.</p>
-    <p id="status" role="status" aria-live="polite">Preparing secure sign-in…</p>
+    <p id="status" class="connect-status" role="status" aria-live="polite">Preparing secure sign-in…</p>
     <section id="signin" hidden aria-label="Sign in to Vantage">
       <form id="password-form">
-        <p><label for="email">Email</label><br><input id="email" name="email" type="email" autocomplete="username" required></p>
-        <p><label for="password">Password</label><br><input id="password" name="password" type="password" autocomplete="current-password" required></p>
-        <button type="submit">Sign in and continue</button>
+        <p class="connect-field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="username" required></p>
+        <p class="connect-field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required></p>
+        <button class="btn btn-primary" type="submit">Sign in and continue</button>
       </form>
-      <p>Or sign in with</p>
-      <button id="google" type="button">Google</button>
-      <button id="apple" type="button">Apple</button>
+      <p class="connect-or">Or sign in with</p>
+      <div class="connect-providers">
+        <button class="btn btn-secondary" id="google" type="button">Google</button>
+        <button class="btn btn-secondary" id="apple" type="button">Apple</button>
+      </div>
     </section>
-    <p><button id="restart" type="button" hidden>Start sign-in again</button> <button id="cancel" type="button">Cancel</button></p>
-    <p>Your Vantage password is sent only to Vantage authentication. WHOOP access is optional.</p>
+    <div class="connect-actions"><button class="btn btn-secondary" id="restart" type="button" hidden>Start sign-in again</button><button class="connect-cancel" id="cancel" type="button">Cancel</button></div>
+    </div>
+    <p class="connect-note">Your Vantage password is sent only to Vantage authentication. WHOOP access is optional.</p>
   </main>
 </body>
 </html>
